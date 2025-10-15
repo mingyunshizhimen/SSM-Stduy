@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="org.example.mybatis01helloworld.Entity.Mapper.EmployeeReturnValueMapper">
+<!--    //对Employee类进行自定义映射-->
+    <resultMap id="EmpRM" type="org.example.mybatis01helloworld.Entity.Employee">
+<!--        意为将数据库字段emp_name映射到Employee类的empName属性，age映射到empAge属性，emp_salary映射到empSalary属性-->
+<!--        这是拿驼峰命名法举例，如果实体类没有用驼峰命名法，那建议就用自定义映射将数据库和实体类映射在一起-->
+        <id column="id" property="id"></id>
+        <result column="emp_name" property="empName"></result>
+        <result column="age" property="age"></result>
+        <result column="emp_salary" property="empSalary"></result>
+    </resultMap>
+    <select id="getEmployeeById" resultMap="EmpRM">
+        SELECT * FROM t_emp WHERE id = #{id}
+    </select>
+</mapper>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.mybatis01helloworld.Entity.Mapper.TOrderMapper">
+    <resultMap id="TorderRM" type="org.example.mybatis01helloworld.Entity.TOrder">
+        <id column="id" property="id"></id>
+        <result column="address" property="address"></result>
+        <result column="amount" property="amount"></result>
+        <result column="customer_id" property="customerId"></result>
+<!--        一对一关联封装，如果不写下面的这些，那最后关联查到的数据会变为null，写了下面这些-->
+<!--        第一行为要关联的对象（表）tcustomer，javaType是其所在的包名-->
+<!--        后面几行为要关联的属性，column以sql语句里为其重新命的名为主，property为java属性名-->
+        <association property="tcustomer" javaType="org.example.mybatis01helloworld.Entity.TCustomer">
+            <id column="c_id" property="id"></id>
+            <result column="customer_name" property="customerName"></result>
+            <result column="phone" property="phone"></result>
+        </association>
+    </resultMap>
+    <select id="getOrderById" resultMap="TorderRM">
+        select o.*,
+        c.id c_id,
+        c.customer_name,
+        c.phone
+        from t_order o
+        left join t_customer c on o.customer_id = c.id
+        where o.id=#{id}
+
+    </select>
+</mapper>

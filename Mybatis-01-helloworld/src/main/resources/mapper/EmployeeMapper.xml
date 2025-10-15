@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="org.example.mybatis01helloworld.Entity.Mapper.EmployeeMapper">
+    <update id="updateEmployee">
+        UPDATE t_emp SET emp_name = #{empName}, age = #{age}, emp_salary = #{empSalary} WHERE id = #{id}
+    </update>
+    <delete id="deleteEmployee">
+        DELETE FROM t_emp WHERE id = #{id}
+    </delete>
+    <select id="getEmployeeById" resultType="org.example.mybatis01helloworld.Entity.Employee">
+        SELECT id, emp_name, age, emp_salary  FROM t_emp WHERE id = #{id}
+    </select>
+    <select id="getAll" resultType="org.example.mybatis01helloworld.Entity.Employee">
+        select * from t_emp
+    </select>
+    <!--    useGeneratedKeys:使用自动生成的id，keyProperty:指定生成的id的属性名，把自动生成的id赋给实体类的id属性-->
+    <insert id="addEmployee" useGeneratedKeys="true" keyProperty="id" >
+        INSERT INTO t_emp(emp_name, age, emp_salary) VALUES(#{empName}, #{age}, #{empSalary})
+    </insert>
+<!--    参数的位置动态取值，安全，无sql注入，用#{}，${}是jdbc层面的，例如表明位置不支持预编译所以用${}-->
+</mapper>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SonarLintProjectSettings">
+    <option name="moduleMapping">
+      <map>
+        <entry key="IOC" value="SSM-parent" />
+        <entry key="Spring03Transaction" value="Spring-03transaction" />
+      </map>
+    </option>
+  </component>
+</project>

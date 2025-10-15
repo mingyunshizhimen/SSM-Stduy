@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.mybatis01helloworld.Entity.Mapper.TOrderTCustomerStepMapper">
+    <select id="getTCustomerById" resultType="org.example.mybatis01helloworld.Entity.TCustomer">
+        select *
+        from t_customer
+        where id = #{id}
+    </select>
+    <select id="getTOrdersByCustomerId" resultType="org.example.mybatis01helloworld.Entity.TOrder">
+        select *
+        from t_order
+        where customer_id = #{customerId}
+    </select>
+    <resultMap id="TCustomerTOrdersStepRM" type="org.example.mybatis01helloworld.Entity.TCustomer">
+        <id column="id" property="id"></id>
+        <result column="customer_name" property="customerName"></result>
+        <result column="phone" property="phone"></result>
+<!--        自动分布查询，主要用来处理多表查询-->
+<!--        告诉MyBatis，orders属性是一个集合，并且此集合需要调用一个方法来进行查询-->
+<!--        使用的方法放在select里，column为使用的方法所传的参数用的是数据库里的哪一列交给这个方法-->
+        <collection property="orders" ofType="org.example.mybatis01helloworld.Entity.TOrder"
+                    select="org.example.mybatis01helloworld.Entity.Mapper.TOrderTCustomerStepMapper.getTOrdersByCustomerId"
+        column="id">
+        </collection>
+    </resultMap>
+    <select id="getTCustomerByIdAndTOrdersStep" resultMap="TCustomerTOrdersStepRM">
+select *
+from t_customer
+where id = #{id}
+    </select>
+
+</mapper>
