@@ -16,6 +16,7 @@ import java.util.Map;
 @RestController
 @RestControllerAdvice//此组件专门负责处理全局异常，加上了Rest就是合并了ResponseBody和ControllerAdvice的功能
 public class GlobalExceptionHandle {
+    //测试
     @GetMapping("/abc")
     public R error(){
         int i = 1/0;
